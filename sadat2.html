@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.S.Q Artist 786</title>
+
+<style>
+:root{--accent:#ff9800}
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#000,#1c1c1c,#0b0b0b);color:white}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:#000}
+.logo{font-size:28px;font-weight:800;color:var(--accent);letter-spacing:1px}
+.nav a{color:#ddd;margin-left:15px;text-decoration:none;font-size:14px}
+.nav a:hover{color:#fff}
+.hero{text-align:center;padding:60px 20px}
+.hero img{width:130px;border-radius:50%;box-shadow:0 0 20px rgba(255,152,0,.4)}
+.hero h1{font-size:44px;color:var(--accent);margin:10px 0}
+.cta{margin-top:15px}
+button{padding:12px 25px;background:var(--accent);border:none;cursor:pointer;border-radius:22px;font-weight:700;transition:.25s}
+button:hover{transform:scale(1.06);background:#ffb74d}
+.section{padding:40px 20px;text-align:center}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.card{background:#111;border-radius:12px;width:220px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:.25s}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;height:150px;object-fit:cover}
+.card p{margin:10px 0 14px 0}
+.form input,.form select,.form textarea{width:90%;max-width:360px;padding:10px;margin:8px;border-radius:6px;border:none}
+.error{border:2px solid red}
+.footer{background:#000;padding:20px;text-align:center;margin-top:30px}
+.social a{margin:0 10px;color:#ff9800;text-decoration:none;font-weight:bold}
+.stars{color:gold}
+.review{background:#111;padding:12px;border-radius:10px;margin:8px auto;max-width:400px}
+/* popup */
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:#111;padding:25px;border-radius:15px;text-align:center;box-shadow:0 0 30px var(--accent);transition:.35s}
+.popup.active{transform:translate(-50%,-50%) scale(1)}
+/* admin hidden */
+.admin-btn{position:fixed;bottom:6px;right:6px;opacity:.05}
+.admin-panel{display:none;position:fixed;inset:0;background:#000;padding:20px;overflow:auto}
+.admin-panel input,.admin-panel select{display:block;margin:10px auto;width:90%;max-width:420px;padding:10px}
+.add-service{background:#222;color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo" id="siteTitle">M.S.Q ARTIST</div>
+<div class="nav">
+<a id="instaLink" href="https://instagram.com/m.s.q_artist_786" target="_blank">Instagram</a>
+<a id="ytLink" href="https://youtube.com/@m.s.q_arts_786" target="_blank">YouTube</a>
+<a id="waLink" href="https://wa.me/919024686147" target="_blank">WhatsApp</a>
+</div>
+</header>
+
+<section class="hero">
+<img id="logoImg" src="https://via.placeholder.com/150">
+<h1>🎨 The Art of Creating</h1>
+<p>Owner: MOHAMMAD SADAT QADRI</p>
+<div class="stars">★★★★★ (5.0)</div>
+<div class="cta">
+<a id="waBtn" href="https://wa.me/919024686147" target="_blank"><button>DM on WhatsApp</button></a>
+</div>
+</section>
+
+<section class="section">
+<h2>Our Services</h2>
+<div class="cards" id="services">
+<div class="card"><img id="img1" src="https://via.placeholder.com/200"><p>Canvas</p></div>
+<div class="card"><img id="img2" src="https://via.placeholder.com/200"><p>Portrait</p></div>
+<div class="card"><img id="img3" src="https://via.placeholder.com/200"><p>Landscape</p></div>
+</div>
+</section>
+
+<section class="section form">
+<h2>Place Order</h2>
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Phone Number (10 digits)" maxlength="10">
+<select id="serviceSelect">
+<option>Select Service</option>
+<option>Canvas</option>
+<option>Portrait</option>
+<option>Landscape</option>
+<option>Anime</option>
+<option>Custom Request</option>
+</select>
+<textarea id="details" placeholder="Describe your drawing"></textarea>
+<button onclick="submitOrder()">Submit</button>
+</section>
+
+<section class="section">
+<h2>Customer Reviews</h2>
+<div class="review">★★★★★ Amazing work!</div>
+<div class="review">★★★★★ Fast delivery!</div>
+</section>
+
+<div id="popup" class="popup">
+<h3>Thank You for Your Order!</h3>
+<p>We will contact you soon.</p>
+<a href="https://wa.me/919024686147" target="_blank"><button>Message on WhatsApp</button></a>
+</div>
+
+<div class="footer">
+<div class="social">
+<a href="https://instagram.com/m.s.q_artist_786">Instagram</a>
+<a href="https://youtube.com/@m.s.q_arts_786">YouTube</a>
+<a href="https://wa.me/919024686147">WhatsApp</a>
+</div>
+<p>© M.S.Q Artist 786</p>
+</div>
+
+<!-- ADMIN -->
+<button class="admin-btn" onclick="adminLogin()">⚙</button>
+<div id="adminPanel" class="admin-panel">
+<h2>Admin Panel</h2>
+<input id="titleEdit" placeholder="Edit Heading">
+<input type="file" id="logoUpload">
+<input type="file" id="imgUpload1">
+<input type="file" id="imgUpload2">
+<input type="file" id="imgUpload3">
+<input id="instaEdit" placeholder="Instagram link">
+<input id="ytEdit" placeholder="YouTube link">
+<input id="waEdit" placeholder="WhatsApp link">
+<input id="newService" placeholder="New Service Name">
+<button class="add-service" onclick="addService()">Add Service</button>
+<button onclick="saveAdmin()">Save</button>
+<button onclick="closeAdmin()">Close</button>
+</div>
+
+<script>
+function adminLogin(){let p=prompt('Enter Password');if(p==='iramsadat786'){document.getElementById('adminPanel').style.display='block'}}
+function closeAdmin(){document.getElementById('adminPanel').style.display='none'}
+
+function loadImg(input,id){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>document.getElementById(id).src=e.target.result;r.readAsDataURL(f)}
+
+function saveAdmin(){
+let t=document.getElementById('titleEdit').value;if(t)document.getElementById('siteTitle').innerText=t;
+loadImg(document.getElementById('logoUpload'),'logoImg');
+loadImg(document.getElementById('imgUpload1'),'img1');
+loadImg(document.getElementById('imgUpload2'),'img2');
+loadImg(document.getElementById('imgUpload3'),'img3');
+let i=document.getElementById('instaEdit').value;if(i)document.getElementById('instaLink').href=i;
+let y=document.getElementById('ytEdit').value;if(y)document.getElementById('ytLink').href=y;
+let w=document.getElementById('waEdit').value;if(w){document.getElementById('waLink').href=w;document.getElementById('waBtn').href=w}
+alert('Saved');}
+
+function addService(){let name=document.getElementById('newService').value;if(!name)return;let div=document.createElement('div');div.className='card';div.innerHTML=`<img src='https://via.placeholder.com/200'><p>${name}</p>`;document.getElementById('services').appendChild(div)}
+
+function submitOrder(){
+let phone=document.getElementById('phone');
+if(phone.value.length!==10){phone.classList.add('error');return}else{phone.classList.remove('error')}
+let popup=document.getElementById('popup');popup.classList.add('active');
+}
+</script>
+
+</body>
+</html>
+
+
+
